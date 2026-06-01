@@ -1,0 +1,894 @@
+.page {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-base);
+  overflow: hidden;
+}
+
+/* ── Header ─────────────────────────────────────────────────────── */
+
+.header {
+  height: var(--header-height);
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  gap: 10px;
+  flex-shrink: 0;
+  z-index: 10;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: opacity var(--transition);
+  margin-right: 4px;
+}
+
+.logo:hover {
+  opacity: 0.85;
+}
+
+.logoIcon {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--blue-400);
+}
+
+.logoText {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 800;
+  background: var(--logo-grad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.3px;
+}
+
+.crumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.crumbIcon {
+  color: var(--blue-400);
+  display: inline-flex;
+}
+
+.headerSep {
+  flex: 1;
+}
+
+.headerBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.avatar {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--user-bubble);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-transform: uppercase;
+  flex-shrink: 0;
+  margin-left: -4px;
+}
+
+/* ── Profile dropdown ── */
+.profileWrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.profileBtn {
+  gap: 6px;
+  cursor: pointer;
+  color: var(--text-primary);
+  transition: all var(--transition);
+}
+
+.profileBtn:hover {
+  border-color: var(--border-bright);
+  background: var(--bg-hover);
+}
+
+.profileName {
+  max-width: 100px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: inline-block;
+}
+
+.profileDropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 260px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-bright);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  z-index: 100;
+  animation: fadeIn 0.15s ease;
+  padding: 12px;
+}
+
+.profileSection {
+  margin-top: 10px;
+}
+
+.profileSection:first-child {
+  margin-top: 0;
+}
+
+.profileUserInfo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.avatarLarge {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--user-bubble);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.profileNameBold {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.profileUserId {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 1px;
+}
+
+.statusChip {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+  margin-left: auto;
+}
+
+.statusActive {
+  background: rgba(34, 197, 94, 0.12);
+  color: #22c55e;
+}
+
+.statusInactive {
+  background: rgba(239, 68, 68, 0.12);
+  color: #ef4444;
+}
+
+.profileSectionLabel {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.tagList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 6px;
+}
+
+.tag {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.profileEmpty {
+  padding: 16px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.adminLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 6px 8px;
+  background: rgba(245,158,11,0.08);
+  border: 1px solid rgba(245,158,11,0.25);
+  border-radius: var(--radius-md);
+  color: #f59e0b;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.adminLink:hover {
+  background: rgba(245,158,11,0.15);
+  border-color: rgba(245,158,11,0.4);
+}
+
+.iconBtn,
+.ghostBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.iconBtn {
+  width: 32px;
+  padding: 0;
+}
+
+.iconBtn:hover,
+.ghostBtn:hover {
+  border-color: var(--border-bright);
+  color: var(--text-primary);
+  background: var(--bg-hover);
+}
+
+.iconBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ── Banner ─────────────────────────────────────────────────────── */
+
+.banner {
+  padding: 10px 20px;
+  font-size: 13px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  animation: slideDown 0.2s ease;
+}
+
+.bannerErr {
+  background: linear-gradient(90deg, rgba(239, 68, 68, 0.15) 0%, transparent 100%);
+  color: #fca5a5;
+  border-bottom-color: rgba(239, 68, 68, 0.3);
+}
+
+.bannerInfo {
+  background: linear-gradient(90deg, rgba(24, 144, 255, 0.12) 0%, transparent 100%);
+  color: var(--blue-400);
+  border-bottom-color: var(--border-bright);
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── File manager wrap ──────────────────────────────────────────── */
+
+.fmWrap {
+  flex: 1;
+  min-height: 0;
+  padding: 16px 20px 20px;
+  overflow: hidden;
+}
+
+.fmCard {
+  height: 100%;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  position: relative;
+}
+
+/* ── Cubone overrides (scoped under .fmCard) ────────────────────── */
+
+.fmCard :global(.file-explorer) {
+  background-color: transparent !important;
+  border: none !important;
+  color: var(--text-primary) !important;
+  font-family: var(--font-body) !important;
+  min-height: 0 !important;
+}
+
+/* Top toolbar + inner action bar */
+.fmCard :global(.toolbar) {
+  background-color: var(--bg-elevated) !important;
+  border-bottom: 1px solid var(--border) !important;
+  color: var(--text-primary) !important;
+}
+
+.fmCard :global(.toolbar .file-action),
+.fmCard :global(.toolbar .item-action),
+.fmCard :global(.fm-toolbar button) {
+  background-color: transparent !important;
+  color: var(--text-secondary) !important;
+  border: none !important;
+  transition: background var(--transition), color var(--transition) !important;
+}
+
+.fmCard :global(.toolbar .file-action:hover:not(:disabled)),
+.fmCard :global(.toolbar .item-action:hover:not(:disabled)),
+.fmCard :global(.fm-toolbar button:hover:not(:disabled)) {
+  background-color: rgba(24, 144, 255, 0.15) !important;
+  color: var(--blue-400) !important;
+  text-shadow: none !important;
+}
+
+.fmCard :global(.toolbar .file-action:disabled),
+.fmCard :global(.toolbar .item-action:disabled) {
+  color: var(--text-muted) !important;
+  opacity: 0.5 !important;
+}
+
+/* Toggle view dropdown */
+.fmCard :global(.toggle-view) {
+  background-color: var(--bg-elevated) !important;
+  border: 1px solid var(--border-bright) !important;
+  color: var(--text-primary) !important;
+  box-shadow: var(--shadow-card) !important;
+}
+
+.fmCard :global(.toggle-view ul li:hover) {
+  background-color: var(--bg-hover) !important;
+}
+
+/* Breadcrumb */
+.fmCard :global(.bread-crumb-container),
+.fmCard :global(.breadcrumb) {
+  background-color: var(--bg-elevated) !important;
+  color: var(--text-secondary) !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+
+.fmCard :global(.breadcrumb a),
+.fmCard :global(.breadcrumb span),
+.fmCard :global(.breadcrumb li) {
+  color: var(--text-secondary) !important;
+}
+
+.fmCard :global(.breadcrumb a:hover),
+.fmCard :global(.breadcrumb li:hover) {
+  color: var(--blue-400) !important;
+}
+
+/* Main body: two-pane layout */
+.fmCard :global(.files-container) {
+  background-color: transparent !important;
+}
+
+/* Left nav */
+.fmCard :global(.navigation-pane) {
+  background-color: var(--bg-surface) !important;
+  border-right: 1px solid var(--border) !important;
+  color: var(--text-primary) !important;
+}
+
+.fmCard :global(.sb-folders-list),
+.fmCard :global(.sb-folders-list-item) {
+  color: var(--text-secondary) !important;
+  background: transparent !important;
+}
+
+.fmCard :global(.sb-folders-list-item:hover),
+.fmCard :global(.sb-folder-name:hover) {
+  background: var(--bg-hover) !important;
+  color: var(--text-primary) !important;
+}
+
+.fmCard :global(.sb-folders-list-item.active),
+.fmCard :global(.sb-folders-list-item.active-list-item) {
+  background: rgba(0, 102, 255, 0.15) !important;
+  color: var(--blue-400) !important;
+}
+
+/* Right side file list */
+.fmCard :global(.files) {
+  background-color: transparent !important;
+  color: var(--text-primary) !important;
+}
+
+/* Header row (Name / Modified / Size) */
+.fmCard :global(.files-header) {
+  background-color: var(--bg-elevated) !important;
+  color: var(--text-muted) !important;
+  border-bottom: 1px solid var(--border) !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.6px !important;
+}
+
+.fmCard :global(.files-header > *) {
+  color: var(--text-muted) !important;
+}
+
+/* Individual file / folder rows (list view) */
+.fmCard :global(.file-item),
+.fmCard :global(.file-item-container) {
+  background-color: transparent !important;
+  color: var(--text-primary) !important;
+  border-bottom: 1px solid var(--border) !important;
+  transition: background var(--transition) !important;
+}
+
+.fmCard :global(.file-item:hover),
+.fmCard :global(.file-item-container:hover) {
+  background-color: var(--bg-hover) !important;
+}
+
+.fmCard :global(.file-item.file-selected),
+.fmCard :global(.file-item.file-selcted),
+.fmCard :global(.file-item.item-selected),
+.fmCard :global(.file-item-container.file-selected),
+.fmCard :global(.file-item-container.item-selected) {
+  background-color: rgba(0, 102, 255, 0.18) !important;
+  color: var(--text-primary) !important;
+}
+
+/* Text inside rows */
+.fmCard :global(.file-name),
+.fmCard :global(.folder-name),
+.fmCard :global(.file-info),
+.fmCard :global(.file-details),
+.fmCard :global(.heading),
+.fmCard :global(.modified-date),
+.fmCard :global(.file-date),
+.fmCard :global(.size),
+.fmCard :global(.file-size) {
+  color: var(--text-primary) !important;
+  background: transparent !important;
+}
+
+.fmCard :global(.modified-date),
+.fmCard :global(.file-date),
+.fmCard :global(.size),
+.fmCard :global(.file-size) {
+  color: var(--text-secondary) !important;
+}
+
+/* Folder icon default color */
+.fmCard :global(.folder-icon-default),
+.fmCard :global(.folder-open-icon),
+.fmCard :global(.folder-close-icon) {
+  color: var(--blue-400) !important;
+}
+
+/* Grid view file pill backgrounds (when folder name is inside a pill) */
+.fmCard :global(.file-item) :global(.file-name) {
+  background-color: transparent !important;
+  border: none !important;
+  color: var(--text-primary) !important;
+}
+
+/* Rename inline input */
+.fmCard :global(.rename-file),
+.fmCard :global(.fm-rename-folder-input),
+.fmCard :global(input.input-text),
+.fmCard :global(.fm-modal input) {
+  background-color: var(--bg-card) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-sm) !important;
+  outline: none !important;
+}
+
+.fmCard :global(.rename-file:focus),
+.fmCard :global(.fm-rename-folder-input:focus),
+.fmCard :global(input.input-text:focus),
+.fmCard :global(.fm-modal input:focus) {
+  border-color: var(--blue-400) !important;
+  box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.15) !important;
+}
+
+/* Context menu */
+.fmCard :global(.fm-context-menu),
+.fmCard :global(.file-context-menu-list) {
+  background-color: var(--bg-elevated) !important;
+  border: 1px solid var(--border-bright) !important;
+  color: var(--text-primary) !important;
+  box-shadow: var(--shadow-card) !important;
+}
+
+.fmCard :global(.fm-context-menu li),
+.fmCard :global(.file-context-menu-list li) {
+  color: var(--text-primary) !important;
+  background: transparent !important;
+}
+
+.fmCard :global(.fm-context-menu li:hover),
+.fmCard :global(.file-context-menu-list li:hover) {
+  background-color: var(--bg-hover) !important;
+  color: var(--blue-400) !important;
+}
+
+/* Modals (create folder, delete confirm, upload, preview) */
+.fmCard :global(.fm-modal),
+.fmCard :global(.dialog) {
+  background-color: var(--bg-elevated) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-bright) !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow-card), var(--shadow-glow) !important;
+}
+
+.fmCard :global(.fm-modal-header),
+.fmCard :global(.fm-modal-heading),
+.fmCard :global(.heading) {
+  background: transparent !important;
+  color: var(--text-primary) !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+
+.fmCard :global(.close-icon) {
+  color: var(--text-secondary) !important;
+}
+
+.fmCard :global(.close-icon:hover) {
+  color: var(--text-primary) !important;
+}
+
+/* Modal backdrop (rendered at body level by portals — also catch globally) */
+:global(.fm-modal-overlay),
+:global(.modal-overlay) {
+  background-color: rgba(7, 13, 26, 0.75) !important;
+  backdrop-filter: blur(6px);
+}
+
+/* Buttons inside modals / toolbar */
+.fmCard :global(.fm-button),
+.fmCard :global(.fm-button-secondary),
+.fmCard :global(.btn-choose-file) {
+  background-color: transparent !important;
+  border: 1px solid var(--border) !important;
+  color: var(--text-secondary) !important;
+  border-radius: var(--radius-sm) !important;
+  transition: all var(--transition) !important;
+}
+
+.fmCard :global(.fm-button:hover),
+.fmCard :global(.fm-button-secondary:hover),
+.fmCard :global(.btn-choose-file:hover) {
+  border-color: var(--border-bright) !important;
+  color: var(--text-primary) !important;
+  background-color: var(--bg-hover) !important;
+}
+
+.fmCard :global(.fm-button-primary) {
+  background: linear-gradient(135deg, #0052cc 0%, #0066ff 100%) !important;
+  border: none !important;
+  color: #fff !important;
+  box-shadow: 0 2px 10px rgba(0, 102, 255, 0.25) !important;
+  border-radius: var(--radius-sm) !important;
+}
+
+.fmCard :global(.fm-button-primary:hover) {
+  opacity: 0.92 !important;
+  transform: translateY(-1px) !important;
+}
+
+.fmCard :global(.fm-button-danger) {
+  background: linear-gradient(135deg, #c53030 0%, #e53e3e 100%) !important;
+  border: none !important;
+  color: #fff !important;
+  border-radius: var(--radius-sm) !important;
+}
+
+/* Upload progress */
+.fmCard :global(.fm-progress),
+.fmCard :global(.fm-progress-bar) {
+  background-color: var(--bg-card) !important;
+}
+
+.fmCard :global(.fm-progress-bar-fill),
+.fmCard :global(.progress-bar) {
+  background: linear-gradient(90deg, var(--blue-600), var(--blue-400)) !important;
+}
+
+.fmCard :global(.fm-progress-status) {
+  color: var(--text-secondary) !important;
+}
+
+/* Drop zone */
+.fmCard :global(.file-drop-zone),
+.fmCard :global(.drop-zone-file-name) {
+  background-color: var(--bg-card) !important;
+  border: 1px dashed var(--border-bright) !important;
+  color: var(--text-secondary) !important;
+}
+
+/* Empty states */
+.fmCard :global(.empty-folder),
+.fmCard :global(.empty-nav-pane) {
+  color: var(--text-muted) !important;
+  background: transparent !important;
+}
+
+/* Bottom folders preview strip */
+.fmCard :global(.folders-preview) {
+  background-color: var(--bg-elevated) !important;
+  border-top: 1px solid var(--border) !important;
+  color: var(--text-secondary) !important;
+}
+
+/* Upload dialog drop zone */
+.fmCard :global(.draggable-file-input) {
+  background-color: var(--bg-card) !important;
+  border: 2px dashed var(--border-bright) !important;
+  color: var(--text-secondary) !important;
+}
+
+/* Hidden-folders popover */
+.fmCard :global(.hidden-folders-container) {
+  background-color: var(--bg-elevated) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-bright) !important;
+}
+
+/* Sub menu in context menu */
+.fmCard :global(.sub-menu) {
+  background-color: var(--bg-elevated) !important;
+  border: 1px solid var(--border-bright) !important;
+  color: var(--text-primary) !important;
+}
+
+/* Drag-move tooltip */
+.fmCard :global(.drag-move-tooltip) {
+  background-color: var(--bg-elevated) !important;
+  color: var(--blue-400) !important;
+  border: 1px dashed var(--border-bright) !important;
+}
+
+/* File pill background when folder name is shown as pill */
+.fmCard :global(.file-item) :global(.folder-name-btn),
+.fmCard :global(.file-item) :global(.file-name) {
+  background-color: transparent !important;
+  border: none !important;
+  color: var(--text-primary) !important;
+}
+
+/* Selected file highlight — cubone uses primary color #0066ff which is our blue */
+.fmCard :global(.active-list-item) {
+  background-color: rgba(0, 102, 255, 0.2) !important;
+  color: var(--text-primary) !important;
+}
+
+/* Loader overlay */
+.fmCard :global(.loader-container) {
+  background-color: rgba(7, 13, 26, 0.65) !important;
+}
+
+.fmCard :global(.spinner) {
+  color: var(--blue-400) !important;
+}
+
+/* Scrollbars inside cubone */
+.fmCard :global(.files)::-webkit-scrollbar-thumb,
+.fmCard :global(.navigation-pane)::-webkit-scrollbar-thumb {
+  background: rgba(24, 144, 255, 0.25);
+}
+
+/* ── Editor overlay ─────────────────────────────────────────────── */
+
+.editorOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(7, 13, 26, 0.75);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.15s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.editor {
+  width: min(980px, 92vw);
+  height: min(720px, 86vh);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-bright);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-card), var(--shadow-glow);
+  overflow: hidden;
+  animation: rise 0.2s ease;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.editorHeader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.editorIcon {
+  color: var(--blue-400);
+  display: flex;
+  align-items: center;
+}
+
+.editorPath {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-primary);
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dirtyDot {
+  color: #e8c547;
+  font-size: 10px;
+  margin-left: -4px;
+}
+
+.editorActions {
+  display: flex;
+  gap: 8px;
+}
+
+.saveBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(135deg, #0052cc 0%, #0066ff 100%);
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 6px 14px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0, 102, 255, 0.25);
+  transition: opacity var(--transition), transform var(--transition);
+}
+
+.saveBtn:hover:not(:disabled) {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+.saveBtn:disabled {
+  background: var(--bg-card);
+  color: var(--text-muted);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.closeBtn {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 6px 12px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.closeBtn:hover {
+  border-color: var(--border-bright);
+  color: var(--text-primary);
+  background: var(--bg-hover);
+}
+
+.editorError {
+  padding: 8px 18px;
+  background: rgba(239, 68, 68, 0.12);
+  color: #fca5a5;
+  font-size: 12px;
+  border-bottom: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.editorArea {
+  flex: 1;
+  padding: 16px 20px;
+  background: var(--bg-base);
+  color: var(--text-primary);
+  border: none;
+  outline: none;
+  resize: none;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.7;
+  tab-size: 4;
+  caret-color: var(--blue-400);
+}
+
+.editorArea::selection {
+  background: rgba(0, 102, 255, 0.35);
+}

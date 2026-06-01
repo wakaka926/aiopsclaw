@@ -1,0 +1,41 @@
+# Build output
+dist/
+agentweb/dist/
+agentweb/node_modules/
+node_modules/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+data/
+
+# Runtime state, local caches, generated dependencies
+.runtime/
+.tmp/
+.vendor/
+agentcore/.tmp/
+agentcore/.vendor/
+
+# Local databases and logs
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+*.sqlite
+*.sqlite3
+*.log
+
+# Config files (local overrides, secrets)
+config.json
+config.local.json
+agentcore/config.local.json
+.claude/settings.local.json
+
+# OS
+.DS_Store
+Thumbs.db

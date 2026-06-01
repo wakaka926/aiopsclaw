@@ -1,0 +1,39 @@
+services:
+  agentcore:
+    build:
+      context: ./agentcore
+      dockerfile: Dockerfile
+    image: swr.cn-east-2.myhuaweicloud.com/csd-dp/sagent-agentcore:latest
+    container_name: sagentcore
+    restart: unless-stopped
+    volumes:
+      - ./data/config:/data/config:ro
+      - ./data/workspaces:/data/workspaces
+      - ./data/logs:/data/logs
+    environment:
+      TZ: Asia/Shanghai
+    networks:
+      - sagent-net
+    ports:
+      - "8901:8901"
+      - "8902:8902"
+      - "8903:8903"
+      - "48800-48900:48800-48900"
+
+  agentweb:
+    build:
+      context: ./agentweb
+      dockerfile: Dockerfile
+    image: swr.cn-east-2.myhuaweicloud.com/csd-dp/sagent-agentweb:latest
+    container_name: sagentweb
+    restart: unless-stopped
+    ports:
+      - "5175:80"
+    depends_on:
+      - agentcore
+    networks:
+      - sagent-net
+
+networks:
+  sagent-net:
+    driver: bridge

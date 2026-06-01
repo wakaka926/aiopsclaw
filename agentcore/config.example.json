@@ -1,0 +1,177 @@
+{
+  "_comment": "SAgentClaw 完整配置参考。所有字段均可用 SAGENTCLAW_<KEY> 环境变量覆盖。",
+
+  "bus_backend": "asyncio",
+  "redis_url": "redis://localhost:6379/0",
+
+  "workspace_root": "~/.sagentclaw/workspaces",
+
+  "users_db_path": "~/.sagentclaw/_users/registry.db",
+
+  "auto_register_enabled": true,
+
+  "default_provider": "vllm",
+  "default_model": "qwen36",
+
+  "providers": {
+    "vllm": {
+      "api_key": "EMPTY",
+      "api_base": "http://localhost:11111/v1",
+      "extra_headers": null,
+      "extra_body": null
+    },
+    "anthropic": {
+      "api_key": null,
+      "api_base": null,
+      "extra_headers": null,
+      "extra_body": null
+    },
+    "openai": {
+      "api_key": null,
+      "api_base": null,
+      "extra_headers": null,
+      "extra_body": null
+    },
+    "azure": {
+      "api_key": null,
+      "api_base": null,
+      "extra_headers": null,
+      "extra_body": null
+    },
+    "bedrock": {
+      "api_key": null,
+      "api_base": null,
+      "region": "us-east-1",
+      "profile": "default"
+    },
+    "deepseek": {
+      "api_key": null,
+      "api_base": null,
+      "extra_headers": null,
+      "extra_body": null
+    }
+  },
+
+  "instance_id": 0,
+  "instance_count": 1,
+
+  "api": {
+    "enabled": true,
+    "host": "127.0.0.1",
+    "port": 8900,
+    "timeout": 1200.0
+  },
+
+  "dream_enabled": true,
+  "dream_interval_s": 600.0,
+  "dream_startup_delay_s": 30.0,
+  "dream_min_unprocessed": 5,
+  "dream_max_events_per_run": 200,
+
+  "autocompact_enabled": true,
+  "autocompact_max_messages": 100,
+  "autocompact_recent_messages": 8,
+  "autocompact_interval_s": 300.0,
+  "autocompact_startup_delay_s": 60.0,
+
+  "heartbeat_enabled": true,
+  "heartbeat_interval_s": 1800,
+  "heartbeat_timezone": "Asia/Shanghai",
+
+  "restrict_to_workspace": true,
+
+  "max_iterations": 10,
+  "subagent_max_iterations": 8,
+  "subagent_max_concurrent": 3,
+  "concurrent_tools": true,
+  "max_tool_result_chars": 16000,
+  "context_max_recent_history": 20,
+  "context_max_history_chars": 16000,
+
+  "llm_request_timeout_s": 120.0,
+  "llm_responses_failure_threshold": 3,
+  "llm_responses_probe_interval_s": 300.0,
+
+  "consumer_max_retries": 3,
+  "consumer_claim_idle_ms": 30000,
+  "consumer_claim_interval_s": 10.0,
+
+  "permission_cache_ttl_s": 30.0,
+
+  "api_max_file_size_mb": 50,
+  "api_client_max_size_mb": 100,
+
+  "aiops": {
+    "enabled": true,
+    "alertmanager_webhook_token": "",
+    "incident_store_path": null,
+    "prometheus": {
+      "base_url": "",
+      "bearer_token": "",
+      "timeout": 30,
+      "_comment": "Set allowed_cidrs only for explicitly trusted internal Prometheus endpoints.",
+      "allowed_cidrs": []
+    }
+  },
+
+  "exec_tool": {
+    "enable": true,
+    "timeout": 60,
+    "path_append": "",
+    "sandbox": "",
+    "allowed_env_keys": [],
+    "allow_patterns": [],
+    "deny_patterns": []
+  },
+
+  "web_tools": {
+    "enable": true,
+    "proxy": null,
+    "user_agent": null,
+    "search": {
+      "provider": "duckduckgo",
+      "api_key": "",
+      "base_url": "",
+      "max_results": 5,
+      "timeout": 30
+    },
+    "fetch": {
+      "use_jina_reader": true
+    },
+    "ssrf": {
+      "_comment": "SSRF protection is always on. whitelist_cidrs allows specific private CIDRs to bypass blocking (e.g. internal APIs).",
+      "whitelist_cidrs": []
+    }
+  },
+
+  "mcp_servers": {
+    "_example_stdio": {
+      "type": "stdio",
+      "command": "/path/to/mcp-server",
+      "args": [],
+      "env": {},
+      "timeout": 30,
+      "disabled": true,
+      "alwaysAllow": []
+    },
+    "_example_sse": {
+      "type": "sse",
+      "url": "http://localhost:9000/sse",
+      "headers": {},
+      "timeout": 30,
+      "disabled": true,
+      "alwaysAllow": []
+    },
+    "_example_streamable_http": {
+      "type": "streamableHttp",
+      "url": "http://localhost:9001/mcp",
+      "headers": {},
+      "timeout": 30,
+      "disabled": true,
+      "alwaysAllow": []
+    }
+  },
+
+  "log_level": "INFO",
+  "log_file": "~/.sagentclaw/logs/sagentclaw.log"
+}

@@ -1,0 +1,35 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.env
+.env.local
+
+# pytest / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+
+# ruff / mypy
+.ruff_cache/
+.mypy_cache/
+
+# editors
+.idea/
+.vscode/
+*.swp
+
+# sagentclaw runtime
+.sagentclaw/
+.local-runtime/
+*.sqlite
+*.sqlite-journal
+
+# local config (may contain secrets — never commit)
+config.yaml
+config.local.yaml

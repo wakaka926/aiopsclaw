@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" role="img" aria-label="AiOpsClaw">
+  <defs>
+    <linearGradient id="g" x1="16" y1="12" x2="80" y2="84" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#31d0aa"/>
+      <stop offset="0.52" stop-color="#2f9cf4"/>
+      <stop offset="1" stop-color="#f4b64a"/>
+    </linearGradient>
+    <linearGradient id="s" x1="24" y1="22" x2="72" y2="74" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#edf7f9"/>
+      <stop offset="1" stop-color="#9fd9df"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="80" height="80" rx="18" fill="#0d171f"/>
+  <path d="M24 61V36l24-14 24 14v25L48 75 24 61Z" fill="none" stroke="url(#g)" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M34 56V41l14-8 14 8v15l-14 8-14-8Z" fill="#12212c" stroke="url(#s)" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M27 36 48 48l21-12M48 48v24" fill="none" stroke="url(#g)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="48" cy="48" r="5" fill="#31d0aa"/>
+  <circle cx="24" cy="61" r="3.5" fill="#f4b64a"/>
+  <circle cx="72" cy="61" r="3.5" fill="#2f9cf4"/>
+</svg>
